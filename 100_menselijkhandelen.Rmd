@@ -190,7 +190,7 @@ library(leaflet.extras)
 
 wfs_geslotengebieden <- "https://service.pdok.nl/rvo/geslotenvisserij/wfs/v1_0?request=GetFeature&service=WFS&version=1.1.0&outputFormat=text%2Fxml%3B%20subtype%3Dgml%2F3.1.1&typeName=geslotenvisserij:geslotenvisserij" 
 
-geslotengebieden_sf <- sf::st_read(wfs_geslotengebieden, quiet = TRUE) %>% 
+geslotengebieden_sf <- sf::st_read(wfs_geslotengebieden) %>% 
   st_transform(4326)
 
 factpal = colorFactor(topo.colors(4), geslotengebieden_sf$databron)
