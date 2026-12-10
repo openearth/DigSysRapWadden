@@ -73,7 +73,7 @@ De optelsom van tektonische en glacio-isostatische bodemdaling bepaalt de geolog
 Op de kaart is een duidelijke overgang zichtbaar van zuid naar noord, met minder bodemdaling in het zuiden (rond 2 cm/eeuw) en meer in het noorden (rond 6 cm/eeuw). Deze trend wordt bepaald door glacio-isostatische bodemdaling, terwijl de meer regionale afwijkingen van de hoofdtrend het gevolg zijn van tektonische bodembewegingen.
 
 
-```{r bodemdalingsmonitor-geologie, fig.cap="Links: totale bodemdaling, bestaande uit een combinatie van geologisch en winning delfstoffen over de afgelopen 100 jaar (Bodemdalingsmonitor 2026). Rechts: gemodelleerde geologische bodemdaling voor een periode van 100 jaar. Links:Voor geheel Nederland wordt bodemdaling gemodelleerd, toenemend van zuid naar noord van 2 tot 6 cm per eeuw. De zwart-witte lijnen zijn contourlijnen van geologische bodemdaling (Bodemdalingsmonitor 2022)."}
+```{r bodemdalingsmonitor-geologie, fig.cap="Links: totale bodemdaling, bestaande uit een combinatie van geologisch en winning delfstoffen over de afgelopen 100 jaar (Bodemdalingsmonitor 2026). Rechts: gemodelleerde geologische bodemdaling voor een periode van 100 jaar. Links: Voor geheel Nederland wordt bodemdaling gemodelleerd, toenemend van zuid naar noord van 2 tot 6 cm per eeuw. De zwart-witte lijnen zijn contourlijnen van geologische bodemdaling (Bodemdalingsmonitor 2025)."}
 
 knitr::include_graphics("images/bodemdaling_100jr_tot_geologisch.png")
 ```

@@ -218,9 +218,6 @@ sf::gdal_utils(
 geslotengebieden_sf <- sf::st_read(gpkg_file, quiet = TRUE) %>%
   sf::st_transform(4326)
 
-# Controleer de geometrieën
-table(sf::st_geometry_type(geslotengebieden_sf))
-
 factpal = colorFactor(topo.colors(4), geslotengebieden_sf$databron)
 
 leaflet() %>% 
