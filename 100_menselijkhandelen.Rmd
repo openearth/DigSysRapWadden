@@ -190,10 +190,36 @@ library(leaflet.extras)
 
 wfs_geslotengebieden <- "https://service.pdok.nl/rvo/geslotenvisserij/wfs/v1_0?request=GetFeature&service=WFS&version=1.1.0&outputFormat=text%2Fxml%3B%20subtype%3Dgml%2F3.1.1&typeName=geslotenvisserij:geslotenvisserij" 
 
-geslotengebieden_sf <- sf::st_read(wfs_geslotengebieden, quiet = TRUE) %>%
-  st_collection_extract("POLYGON") %>%
-  st_cast("MULTIPOLYGON") %>%
-  st_transform(4326)
+# geslotengebieden_sf <- sf::st_read(wfs_geslotengebieden, quiet = TRUE) %>%
+#  st_collection_extract("POLYGON") %>%
+#  st_cast("MULTIPOLYGON") %>%
+#  st_transform(4326)
+
+# Download de WFS-data
+gml_file <- tempfile(fileext = ".gml")
+gpkg_file <- tempfile(fileext = ".gpkg")
+
+response <- httr::GET(wfs_geslotengebieden)
+httr::stop_for_status(response)
+writeBin(httr::content(response, "raw"), gml_file)
+
+# Converteer MULTISURFACE naar MULTIPOLYGON met GDAL
+sf::gdal_utils(
+  util = "vectortranslate",
+  source = gml_file,
+  destination = gpkg_file,
+  options = c(
+    "-f", "GPKG",
+    "-nlt", "MULTIPOLYGON"
+  )
+)
+
+# Lees de geconverteerde geometrieën in
+geslotengebieden_sf <- sf::st_read(gpkg_file, quiet = TRUE) %>%
+  sf::st_transform(4326)
+
+# Controleer de geometrieën
+table(sf::st_geometry_type(geslotengebieden_sf))
 
 factpal = colorFactor(topo.colors(4), geslotengebieden_sf$databron)
 
